@@ -1,0 +1,6 @@
+# Merge into existing Prometheus configuration.
+scrape_configs:
+  - job_name: tspu-exporter
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['tspu-exporter:9808']

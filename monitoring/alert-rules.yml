@@ -1,0 +1,29 @@
+groups:
+  - name: tspu
+    rules:
+      - alert: TSPUBlockSuspected
+        expr: (tspu_block_suspected == 1) and on(job, instance, target) (time() - tspu_last_success_timestamp_seconds < 420)
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: 'Possible filtering: {{ $labels.target }} / {{ $labels.probe }}'
+      - alert: TSPUMultipleProbesBlocked
+        expr: sum by(job, instance, target) ((tspu_block_suspected == 1) and on(job, instance, target) (time() - tspu_last_success_timestamp_seconds < 420)) >= 2
+        for: 10m
+        labels: {severity: critical}
+      - alert: TSPUForeignTLSFailed
+        expr: (tspu_probe_tls_success{region="FOREIGN"} == 0) and on(job, instance, target) (time() - tspu_last_success_timestamp_seconds < 420)
+        for: 5m
+        labels: {severity: warning}
+      - alert: TSPUProbeFailed
+        expr: tspu_probe_valid == 0
+        for: 5m
+        labels: {severity: warning}
+      - alert: TSPUCheckFailed
+        expr: tspu_check_success == 0 or (time() - tspu_last_success_timestamp_seconds > 420)
+        for: 5m
+        labels: {severity: warning}
+      - alert: TSPUExporterDown
+        expr: up{job="tspu-exporter"} == 0
+        for: 2m
+        labels: {severity: critical}

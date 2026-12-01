@@ -1,0 +1,8 @@
+check_interval: 300
+check_timeout: 60
+max_result_age: 420
+request_spacing: 2
+exporter_port: 9808
+targets:
+  - name: production
+    address: '192.0.2.10' # replace with your public IP

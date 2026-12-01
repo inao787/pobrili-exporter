@@ -1,0 +1,13 @@
+services:
+  tspu-exporter:
+    build: .
+    restart: unless-stopped
+    environment:
+      PROBE_API_URL: ${PROBE_API_URL:-https://xn--90aoalmfj.xn--p1ai/api/check}
+    ports:
+      - '127.0.0.1:9808:9808'
+    volumes:
+      - ./config.yml:/app/config.yml:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
